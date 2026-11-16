@@ -29,6 +29,7 @@
 .signInForm,
 .chatRequestForm,
 .messageEditForm,
+.editChatForm,
 .editPasswordForm {
   display: flex;
   flex-direction: column;
@@ -47,6 +48,7 @@
 .signInForm label,
 .chatRequestForm label,
 .messageEditForm label,
+.editChatForm label,
 .editPasswordForm label {
   font-size: 1.1rem;
   font-weight: bold;
@@ -59,6 +61,7 @@
 .newUserForm input,
 .signInForm input,
 .chatRequestForm input,
+.editChatForm input,
 .editPasswordForm input {
   max-width: min(400px, 80%);
   color: #ffffff;

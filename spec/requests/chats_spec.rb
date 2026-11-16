@@ -132,6 +132,52 @@ RSpec.describe "Chats", type: :request do
     end
   end
 
+  describe "PATCH /chats/update" do
+    before do
+      sign_in(users(:one))
+    end
+
+    it "should update chat name" do
+      pub_id = chats(:public).pub_id
+
+      expect { patch update_chat_path(chat_id: pub_id, chat: { name: "Updated Test Chat" }) }.to change { Chat.find_by(pub_id: pub_id).name }.to("Updated Test Chat")
+      expect(flash[:notice]).to eql("Chat has been successfully updated")
+      expect(response).to redirect_to(chat_path(pub_id: pub_id))
+    end
+
+    context "when user is signed out" do
+      before do
+        sign_out(users(:one))
+      end
+
+      it "should redirect to new_user_session path" do
+        patch update_chat_path(pub_id: chats(:public).pub_id)
+
+        expect(response).to have_http_status(:redirect)
+        expect(response).to redirect_to(new_user_session_path)
+      end
+    end
+
+    context "when user created chat could not be found" do
+      it "should redirect back" do
+        patch update_chat_path(pub_id: "c_invalid"), headers: { referer: chats_path }
+
+        expect(flash[:alert]).to eql("Chat could not be found")
+        expect(response).to redirect_to(chats_path)
+      end
+    end
+
+    context "when chat validation fails" do
+      it "should redirect to chat path" do
+        pub_id = chats(:public).pub_id
+
+        expect { patch update_chat_path(chat_id: pub_id, chat: { name: "" }) }.not_to change { Chat.find_by(pub_id: pub_id).name }
+        expect(flash[:alert]).to eql("Chat could not be updated. Reason: Name can't be blank")
+        expect(response).to redirect_to(chat_path(pub_id: pub_id))
+      end
+    end
+  end
+
   describe "DELETE /chats/delete" do
     before do
       sign_in(users(:one))

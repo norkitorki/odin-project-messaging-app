@@ -121,6 +121,42 @@ const deleteMessageForm = {
   },
 };
 
+const editChatForm = {
+  inputs: {
+    chatId: {
+      name: "chat_id",
+      defaultValue: "c_51uduo9t",
+      autoComplete: "off",
+      type: "hidden",
+    },
+    name: {
+      name: "chat[name]",
+      defaultValue: "Test Chat",
+      type: "text",
+      id: "name",
+    },
+    submit: {
+      name: "commit",
+      text: "Update Chat",
+      type: "submit",
+    },
+  },
+  extras: {
+    method: {
+      name: "_method",
+      type: "hidden",
+      defaultValue: "patch",
+      autoComplete: "off",
+    },
+  },
+  form: {
+    action: "/chats/update",
+    acceptCharset: "UTF-8",
+    method: "post",
+  },
+  errors: {},
+};
+
 const editMessageForm = {
   inputs: {
     messageId: {
@@ -234,6 +270,7 @@ export {
   chatRequestForm,
   deleteChatForm,
   deleteMessageForm,
+  editChatForm,
   editMessageForm,
   joinChatForm,
   leaveChatForm,

@@ -36,6 +36,7 @@ Rails.application.routes.draw do
   post "/private_messages/add", to: "private_messages#create", as: :new_user_message
   post "/requests/add", to: "requests#create", as: :add_request
 
+  patch "/chats/update", to: "chats#update", as: :update_chat
   patch "/messages/update", to: "messages#update", as: :update_message
   patch "/requests/update", to: "requests#update", as: :update_request
 

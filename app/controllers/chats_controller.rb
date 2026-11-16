@@ -33,9 +33,20 @@ class ChatsController < ApplicationController
     @chat = Chat.new(chat_params.merge({ admin: current_user, users: [ current_user ] }))
 
     if @chat.save
-      redirect_to chat_path(pub_id: @chat.pub_id), notice: "Chat created"
+      redirect_to chat_path(@chat.pub_id), notice: "Chat created"
     else
       render :new, status: :unprocessable_content
+    end
+  end
+
+  def update
+    @chat = current_user.chats.find_by(pub_id: params[:chat_id])
+    return redirect_back_or_to chats_path, alert: "Chat could not be found" unless @chat
+
+    if @chat.update(name: chat_params[:name])
+      redirect_to chat_path(@chat.pub_id), notice: "Chat has been successfully updated"
+    else
+      redirect_to chat_path(@chat.pub_id), alert: "Chat could not be updated. Reason: #{@chat.errors.full_messages.first}"
     end
   end
 

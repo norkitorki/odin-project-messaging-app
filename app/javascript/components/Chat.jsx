@@ -9,15 +9,18 @@ import {
   AddMessageForm,
   ChatRequestForm,
   DeleteChatForm,
+  EditChatForm,
   JoinChatForm,
   LeaveChatForm,
 } from "@components/Forms";
+import { Edit } from "@components/Icons";
 
 export function Chat({ chat }) {
   const { currentUser, userIsMember, messages, forms } = useContent();
   const imageViewerRef = useRef();
   const [modalStatus, setModalStatus] = useState(false);
 
+  const openChatForm = () => setModalStatus("editChat");
   const openInviteForm = () => setModalStatus("inviteUser");
   const openMessageForm = () => setModalStatus("addMessage");
   const messageCallback = () => setModalStatus(false);
@@ -30,6 +33,8 @@ export function Chat({ chat }) {
     openImageViewer(imageViewerRef.current, images, Number(index));
   };
 
+  const userIsAdmin = currentUser.pub_id === chat.admin.pub_id;
+
   return (
     <>
       {userIsMember && (
@@ -41,6 +46,15 @@ export function Chat({ chat }) {
         <div className={styles.chatInfo}>
           <h2>
             {chat.name}{" "}
+            {userIsAdmin && (
+              <button
+                title="update chat name"
+                className={styles.editChatButton}
+                onClick={openChatForm}
+              >
+                <Edit />
+              </button>
+            )}
             <p className={styles.badge}>
               <span>{chat.users_count}</span>{" "}
               <a href={`/chats/${chat.pub_id}/users`} data-sg-visit>
@@ -53,21 +67,19 @@ export function Chat({ chat }) {
           </h2>
           {currentUser && (
             <div className={styles.chatActions}>
-              {chat.private &&
-                currentUser.pub_id === chat.admin.pub_id &&
-                modalStatus !== "invite" && (
-                  <button
-                    onClick={openInviteForm}
-                    className={styles.inviteFormToggle}
-                  >
-                    Invite User
-                  </button>
-                )}
+              {chat.private && userIsAdmin && modalStatus !== "invite" && (
+                <button
+                  onClick={openInviteForm}
+                  className={styles.inviteFormToggle}
+                >
+                  Invite User
+                </button>
+              )}
               {!chat.private && !userIsMember && forms.joinChatForm && (
                 <JoinChatForm form={forms.joinChatForm} />
               )}
               {userIsMember &&
-                (chat.admin.pub_id === currentUser.pub_id ? (
+                (userIsAdmin ? (
                   <DeleteChatForm form={forms.deleteChatForm} />
                 ) : (
                   <LeaveChatForm form={forms.leaveChatForm} />
@@ -93,6 +105,15 @@ export function Chat({ chat }) {
           </ol>
         )}
       </div>
+      {modalStatus === "editChat" && (
+        <Modal setterFunc={setModalStatus}>
+          <EditChatForm
+            form={forms.editChatForm}
+            onSubmit={messageCallback}
+            chat={chat}
+          />
+        </Modal>
+      )}
       {modalStatus === "addMessage" && (
         <Modal setterFunc={setModalStatus}>
           <AddMessageForm

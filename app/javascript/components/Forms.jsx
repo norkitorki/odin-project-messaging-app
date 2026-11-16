@@ -239,6 +239,30 @@ export const DeleteUserForm = ({ form }) => {
   );
 };
 
+export const EditChatForm = ({ form, onSubmit, chat }) => {
+  return (
+    <Form
+      {...form.form}
+      extras={form.extras}
+      className={styles.editChatForm}
+      onSubmit={onSubmit}
+      data-sg-visit
+    >
+      <input {...form.inputs.chatId} />
+      <div>
+        <TextField
+          {...form.inputs.name}
+          label="Update chat name"
+          defaultValue={chat.name}
+          autoFocus
+        />
+        <ErrorMessages errors={form.errors} property={"name"} />
+      </div>
+      <SubmitButton {...form.inputs.submit} className={styles.buttonSubmit} />
+    </Form>
+  );
+};
+
 export const EditMessageForm = ({
   form,
   message,
@@ -248,36 +272,34 @@ export const EditMessageForm = ({
   const cancelForm = () => setEditingMessage(null);
 
   return (
-    <>
-      <Form
-        {...form.form}
-        extras={form.extras}
-        onSubmit={cancelForm}
-        className={styles.messageEditForm}
-        data-sg-visit
-      >
-        <input {...form.inputs.messageId} value={message.pub_id} />
-        <TextArea
-          {...form.inputs.value}
-          className={styles.messageInput}
-          label="Edit Message"
-          defaultValue={message.value}
-          autoFocus
-        />
-        {imagePreviews?.length > 0 && (
-          <fieldset>
-            <legend>Delete Images</legend>
-            {imagePreviews.map((preview) => (
-              <label key={preview.key}>
-                <img src={preview.url} alt={preview.filename} />
-                <input {...form.inputs.images} value={preview.key} />
-              </label>
-            ))}
-          </fieldset>
-        )}
-        <SubmitButton {...form.inputs.submit} className={styles.buttonSubmit} />
-      </Form>
-    </>
+    <Form
+      {...form.form}
+      extras={form.extras}
+      onSubmit={cancelForm}
+      className={styles.messageEditForm}
+      data-sg-visit
+    >
+      <input {...form.inputs.messageId} value={message.pub_id} />
+      <TextArea
+        {...form.inputs.value}
+        className={styles.messageInput}
+        label="Edit Message"
+        defaultValue={message.value}
+        autoFocus
+      />
+      {imagePreviews?.length > 0 && (
+        <fieldset>
+          <legend>Delete Images</legend>
+          {imagePreviews.map((preview) => (
+            <label key={preview.key}>
+              <img src={preview.url} alt={preview.filename} />
+              <input {...form.inputs.images} value={preview.key} />
+            </label>
+          ))}
+        </fieldset>
+      )}
+      <SubmitButton {...form.inputs.submit} className={styles.buttonSubmit} />
+    </Form>
   );
 };
 

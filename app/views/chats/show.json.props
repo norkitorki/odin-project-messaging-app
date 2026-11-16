@@ -23,6 +23,15 @@ if user_signed_in?
     end
 
     if current_user.id == @chat.admin_id
+      json.editChatForm do
+        form_props(url: update_chat_path, method: :patch) do |f|
+          f.hidden_field :chatId, name: :chat_id, value: @chat.pub_id, id: nil
+          f.text_field :name, name: "chat[name]", value: @chat.name
+          f.submit "Update Chat"
+        end
+        json.errors @chat.errors.to_hash(true)
+      end
+
       json.deleteChatForm do
         form_props(url: delete_chat_path, method: :delete) do |f|
           f.hidden_field :chatId, value: @chat.pub_id, name: :chat_id, id: nil

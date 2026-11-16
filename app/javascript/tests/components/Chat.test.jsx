@@ -6,6 +6,7 @@ import {
   addMessageForm,
   chatRequestForm,
   deleteChatForm,
+  editChatForm,
   joinChatForm,
   leaveChatForm,
 } from "../forms";
@@ -59,6 +60,7 @@ const content = {
   forms: {
     addMessageForm,
     deleteChatForm,
+    editChatForm,
     joinChatForm,
     chatRequestForm,
     leaveChatForm,
@@ -148,6 +150,23 @@ describe("Chat", () => {
 
       const button = screen.getByRole("button", { name: /delete chat/i });
       expect(button).toBeInTheDocument();
+    });
+
+    test("should allow admin to rename chat", async () => {
+      const user = userEvent.setup();
+      render(<Chat {...props} />);
+
+      await user.click(
+        screen.getByRole("button", { name: /update chat name/i }),
+      );
+
+      expect(screen.getByLabelText(/update chat name/i)).toBeInTheDocument;
+      expect(
+        screen.getByRole("textbox", { name: /name/i }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("button", { name: /update chat$/i }),
+      ).toBeInTheDocument();
     });
 
     test("should allow admin to delete chat", async () => {
@@ -251,7 +270,7 @@ describe("Chat", () => {
       const superglue = await import("@thoughtbot/superglue");
       vi.spyOn(superglue, "useContent").mockReturnValueOnce({
         ...content,
-        currentUser: null,
+        currentUser: {},
         userIsMember: false,
       });
       render(<Chat {...props} />);
