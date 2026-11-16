@@ -145,6 +145,14 @@ RSpec.describe "Chats", type: :request do
       expect(response).to redirect_to(chat_path(pub_id: pub_id))
     end
 
+    it "should update chat private property" do
+      pub_id = chats(:public).pub_id
+
+      expect { patch update_chat_path(chat_id: pub_id, chat: { private: true }) }.to change { Chat.find_by(pub_id: pub_id).private }.from(false).to(true)
+      expect(flash[:notice]).to eql("Chat has been successfully updated")
+      expect(response).to redirect_to(chat_path(pub_id: pub_id))
+    end
+
     context "when user is signed out" do
       before do
         sign_out(users(:one))

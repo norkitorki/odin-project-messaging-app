@@ -258,6 +258,12 @@ export const EditChatForm = ({ form, onSubmit, chat }) => {
         />
         <ErrorMessages errors={form.errors} property={"name"} />
       </div>
+      <div>
+        <label>
+          Private?
+          <Checkbox {...form.inputs.private} />
+        </label>
+      </div>
       <SubmitButton {...form.inputs.submit} className={styles.buttonSubmit} />
     </Form>
   );

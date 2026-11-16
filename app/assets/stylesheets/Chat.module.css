@@ -83,13 +83,9 @@
   padding-bottom: 0.75rem;
 }
 
-.editChatButton {
-  composes: messageDeleteButton from "./Forms.module.css";
-  fill: #ffffff !important;
-}
-
 .createChatLink,
-.inviteFormToggle {
+.inviteFormToggle,
+.editChatToggle {
   composes: buttonInfo from "./Layout.module.css";
   display: block;
 }

@@ -152,17 +152,19 @@ describe("Chat", () => {
       expect(button).toBeInTheDocument();
     });
 
-    test("should allow admin to rename chat", async () => {
+    test("should allow admin to update chat", async () => {
       const user = userEvent.setup();
       render(<Chat {...props} />);
 
-      await user.click(
-        screen.getByRole("button", { name: /update chat name/i }),
-      );
+      await user.click(screen.getByRole("button", { name: /edit chat/i }));
 
       expect(screen.getByLabelText(/update chat name/i)).toBeInTheDocument;
       expect(
         screen.getByRole("textbox", { name: /name/i }),
+      ).toBeInTheDocument();
+      expect(screen.getByLabelText(/private\?/i)).toBeInTheDocument;
+      expect(
+        screen.getByRole("checkbox", { name: /private/i }),
       ).toBeInTheDocument();
       expect(
         screen.getByRole("button", { name: /update chat$/i }),

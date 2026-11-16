@@ -27,6 +27,7 @@ if user_signed_in?
         form_props(url: update_chat_path, method: :patch) do |f|
           f.hidden_field :chatId, name: :chat_id, value: @chat.pub_id, id: nil
           f.text_field :name, name: "chat[name]", value: @chat.name
+          f.check_box :private, name: "chat[private]", checked: @chat.private, id: nil
           f.submit "Update Chat"
         end
         json.errors @chat.errors.to_hash(true)

@@ -45,16 +45,7 @@ export function Chat({ chat }) {
       <div className={styles.chatContainer}>
         <div className={styles.chatInfo}>
           <h2>
-            {chat.name}{" "}
-            {userIsAdmin && (
-              <button
-                title="update chat name"
-                className={styles.editChatButton}
-                onClick={openChatForm}
-              >
-                <Edit />
-              </button>
-            )}
+            {chat.name}
             <p className={styles.badge}>
               <span>{chat.users_count}</span>{" "}
               <a href={`/chats/${chat.pub_id}/users`} data-sg-visit>
@@ -80,7 +71,15 @@ export function Chat({ chat }) {
               )}
               {userIsMember &&
                 (userIsAdmin ? (
-                  <DeleteChatForm form={forms.deleteChatForm} />
+                  <>
+                    <button
+                      className={styles.editChatToggle}
+                      onClick={openChatForm}
+                    >
+                      Edit Chat
+                    </button>
+                    <DeleteChatForm form={forms.deleteChatForm} />
+                  </>
                 ) : (
                   <LeaveChatForm form={forms.leaveChatForm} />
                 ))}

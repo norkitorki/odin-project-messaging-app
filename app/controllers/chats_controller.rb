@@ -43,7 +43,7 @@ class ChatsController < ApplicationController
     @chat = current_user.chats.find_by(pub_id: params[:chat_id])
     return redirect_back_or_to chats_path, alert: "Chat could not be found" unless @chat
 
-    if @chat.update(name: chat_params[:name])
+    if @chat.update(chat_params)
       redirect_to chat_path(@chat.pub_id), notice: "Chat has been successfully updated"
     else
       redirect_to chat_path(@chat.pub_id), alert: "Chat could not be updated. Reason: #{@chat.errors.full_messages.first}"
