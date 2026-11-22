@@ -89,8 +89,13 @@ const props = {
   chat: {
     name: "Test Chat",
     pub_id: "c_48cuqpbt",
-    admin: { username: "user", pub_id: "u_1oxd8ant" },
+    admin: { username: "testuser", pub_id: "u_2idcpqmz" },
   },
+};
+
+const adminProps = {
+  ...props,
+  chat: { ...props.chat, admin: content.currentUser },
 };
 
 const privateProps = {
@@ -107,6 +112,14 @@ describe("Chat", () => {
     render(<Chat {...props} />);
 
     expect(screen.getByText(/test chat/i)).toBeInTheDocument();
+  });
+
+  test("should render link to chat admin", () => {
+    render(<Chat {...props} />);
+
+    const link = screen.getByText(/testuser/i);
+    expect(link).toBeInTheDocument();
+    expect(link.href).toBe("http://localhost:3000/users/u_2idcpqmz");
   });
 
   test("should render link to chat users", () => {
@@ -145,8 +158,16 @@ describe("Chat", () => {
   });
 
   describe("when user is the chat admin", () => {
+    test("should not render join chat button", () => {
+      render(<Chat {...adminProps} />);
+
+      expect(
+        screen.queryByRole("button", { name: /join/i }),
+      ).not.toBeInTheDocument();
+    });
+
     test("should render delete chat button", () => {
-      render(<Chat {...props} />);
+      render(<Chat {...adminProps} />);
 
       const button = screen.getByRole("button", { name: /delete chat/i });
       expect(button).toBeInTheDocument();
@@ -154,7 +175,7 @@ describe("Chat", () => {
 
     test("should allow admin to update chat", async () => {
       const user = userEvent.setup();
-      render(<Chat {...props} />);
+      render(<Chat {...adminProps} />);
 
       await user.click(screen.getByRole("button", { name: /edit chat/i }));
 
@@ -173,7 +194,7 @@ describe("Chat", () => {
 
     test("should allow admin to delete chat", async () => {
       const user = userEvent.setup();
-      render(<Chat {...props} />);
+      render(<Chat {...adminProps} />);
 
       await user.click(screen.getByRole("button", { name: /delete chat/i }));
 
@@ -185,7 +206,11 @@ describe("Chat", () => {
     describe("when chat is private", () => {
       test("should allow admin to invite user", async () => {
         const user = userEvent.setup();
-        render(<Chat {...privateProps} />);
+        const props = {
+          ...privateProps,
+          chat: { ...privateProps.chat, admin: content.currentUser },
+        };
+        render(<Chat {...props} />);
 
         await user.click(screen.getByRole("button", { name: /invite user/i }));
 
@@ -211,6 +236,14 @@ describe("Chat", () => {
     test("should render add message button", () => {
       const button = screen.getByRole("button", { name: /add message/i });
       expect(button).toBeInTheDocument();
+    });
+
+    test("should not render join chat button", () => {
+      render(<Chat {...props} />);
+
+      expect(
+        screen.queryByRole("button", { name: /join/i }),
+      ).not.toBeInTheDocument();
     });
 
     test("should not render delete chat button", () => {

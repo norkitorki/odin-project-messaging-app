@@ -58,7 +58,7 @@ RSpec.describe User, type: :model do
 
   describe("scope") do
     it "#ordered_by_username should order users by username" do
-      expect(User.ordered_by_username.ids).to eq([ 2, 3, 1 ])
+      expect(User.ordered_by_username.ids).to eq([ 2, 4, 3, 1 ])
     end
   end
 

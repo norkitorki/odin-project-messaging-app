@@ -126,11 +126,28 @@
   color: inherit;
 }
 
+.userLists > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .userList {
-  padding: 0 1rem 1rem 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 0.5rem;
+}
+
+.blockedUsers {
+  background: #3d0d0d3d;
+  padding: 1rem;
+  border-radius: 6px;
+  border: 1px solid #700a0a;
+}
+
+.blockedUsers .userList {
+  align-self: flex-start;
 }
 
 .userList li {
@@ -140,6 +157,10 @@
 
 .userImage {
   padding-bottom: 0.5rem;
+}
+
+.adminBadge {
+  composes: adminBadge from "./Message.module.css";
 }
 
 .userList li a {

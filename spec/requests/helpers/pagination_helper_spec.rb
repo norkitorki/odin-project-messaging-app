@@ -18,7 +18,7 @@ RSpec.describe "PaginationHelper", type: :request do
       users = User.page(2).per(10)
       _, pages = pagination_data(users, "/my_users", 10, "page")
 
-      expect(pages).to eql({ current: 2, previous: 1, count: 3, totalCount: 23, perPage: 10, paths: [
+      expect(pages).to eql({ current: 2, previous: 1, count: 3, totalCount: 24, perPage: 10, paths: [
         { page: 1, url: "/my_users?page=1" },
         { page: 2, url: "/my_users?page=2" },
         { page: 3, url: "/my_users?page=3" }

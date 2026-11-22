@@ -17,6 +17,13 @@ RSpec.describe Chat, type: :model do
     expect { chat.users << user }.not_to change { chat.users.count }
   end
 
+  it "should not add message to chat when user is blocked" do
+    chat = chats(:three)
+    user = users(:four)
+
+    expect { chat.messages.create(user: user, value: "Hello!") }.not_to change { chat.messages.count }
+  end
+
   it "should not allow removal of admin" do
     chat = chats(:public)
     admin = users(:one)
@@ -89,6 +96,18 @@ RSpec.describe Chat, type: :model do
     it "should include message images and user count in json output" do
       json = chat.as_json
       expect(chat.json_with_images).to eq({ images: { images: true } }.merge(json))
+    end
+  end
+
+  describe "#blocked_users" do
+    let(:chat) { chats(:three) }
+
+    it "should return non blocked users" do
+      expect(chat.blocked_users).to match_array([ users(:one), users(:two), users(:three) ])
+    end
+
+    it "should return blocked users" do
+      expect(chat.blocked_users(true)).to match_array([ users(:four) ])
     end
   end
 end

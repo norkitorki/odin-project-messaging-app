@@ -135,6 +135,28 @@ export const AddPrivateMessageForm = ({ form, onSubmit }) => (
   </Form>
 );
 
+export const UserBlockForm = ({ form, userId, unblock = false }) => {
+  const onSubmit = confirmSubmission(
+    "Blocking this user will delete all user messages and prevent them from interacting with the chat. Are you sure?",
+  );
+
+  return (
+    <Form
+      {...form.form}
+      extras={form.extras}
+      className={styles.userBlockForm}
+      onSubmit={unblock ? null : onSubmit}
+    >
+      <input {...form.inputs.chatId} />
+      <input {...form.inputs.userId} value={userId} />
+      <SubmitButton
+        {...form.inputs.submit}
+        className={unblock ? styles.buttonSubmit : styles.blockUserButton}
+      />
+    </Form>
+  );
+};
+
 export const ChatRequestForm = ({ form }) => (
   <Form
     {...form.form}

@@ -70,6 +70,22 @@ RSpec.describe "Messages", type: :request do
         expect(response).to redirect_to(path)
       end
     end
+
+    context "when user is blocked from the chat" do
+      before do
+        sign_in(users(:four))
+      end
+
+      it "should redirect back" do
+        user = users(:four)
+        chat = chats(:three)
+        path = user_path(pub_id: user.pub_id)
+
+        post add_message_path, params: { chat_id: chat.pub_id, message: { value: "Am I blocked?" } }, headers: { referer: path }
+        expect(flash[:alert]).to eql("You have been blocked from this chat")
+        expect(response).to redirect_to(path)
+      end
+    end
   end
 
   describe "PATCH /messages/update" do
@@ -146,6 +162,24 @@ RSpec.describe "Messages", type: :request do
         expect(response).to redirect_to(path)
       end
     end
+
+    context "when user is blocked from the chat" do
+      before do
+        sign_in(users(:two))
+        chat_rooms(:six).update(blocked: true)
+      end
+
+      it "should redirect back" do
+        user = users(:two)
+        message = messages(:four)
+        chats(:three)
+        path = user_path(pub_id: user.pub_id)
+
+        patch update_message_path, params: { message_id: message.pub_id }, headers: { referer: path }
+        expect(flash[:alert]).to eql("You have been blocked from this chat")
+        expect(response).to redirect_to(path)
+      end
+    end
   end
 
   describe "DELETE /messages/delete" do
@@ -192,6 +226,24 @@ RSpec.describe "Messages", type: :request do
 
         expect(response).to redirect_to(chats_path)
         expect(flash[:alert]).to eql("Message could not be found")
+      end
+    end
+
+    context "when user is blocked from the chat" do
+      before do
+        sign_in(users(:two))
+        chat_rooms(:six).update(blocked: true)
+      end
+
+      it "should redirect back" do
+        user = users(:two)
+        message = messages(:four)
+        chats(:three)
+        path = user_path(pub_id: user.pub_id)
+
+        delete delete_message_path, params: { message_id: message.pub_id }, headers: { referer: path }
+        expect(flash[:alert]).to eql("You have been blocked from this chat")
+        expect(response).to redirect_to(path)
       end
     end
   end

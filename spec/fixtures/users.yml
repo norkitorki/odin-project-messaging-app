@@ -12,3 +12,8 @@ three:
   id: 3
   username: "bob"
   pub_id: "u_a5boxeq2"
+
+four:
+  id: 4
+  username: "blocked_user"
+  pub_id: "u_42xiseun"

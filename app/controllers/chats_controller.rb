@@ -3,6 +3,7 @@ class ChatsController < ApplicationController
 
   before_action :authenticate_user!, except: [ :index, :show, :users ]
   before_action :use_jsx_rendering_defaults, except: [ :create, :destroy ]
+  before_action :set_up_and_authorize, only: :show
 
   def index
     chats = (user_signed_in? ? current_user.available_chats : Chat.where(private: false)).includes(:admin).ordered_by_activity.page(params[:page]).per(30)
@@ -14,10 +15,6 @@ class ChatsController < ApplicationController
   end
 
   def show
-    @chat = Chat.find_by(pub_id: params[:pub_id])
-    @user_is_member = user_signed_in? && (@chat.admin_id == current_user.id || @chat.users.include?(current_user))
-    return redirect_back_or_to chats_path, alert: "You are unauthorized to view this chat" if @chat.private && !@user_is_member
-
     if @chat
       messages = @chat.messages.includes(user: [ :avatar_blob ]).ordered_by_creation
       return redirect_to_message(@chat, messages) if params[:message]
@@ -58,12 +55,22 @@ class ChatsController < ApplicationController
   end
 
   def users
-    chat = Chat.find_by(pub_id: params[:chat_id])
-    @users = chat.users.includes(:avatar_blob).ordered_by_username
-    @chat_data = { name: chat.name, path: chat_path(pub_id: chat.pub_id) }
+    @chat = Chat.find_by(pub_id: params[:chat_id])
+    @users, @user_pages = pagination_data(@chat.blocked_users.includes(:avatar_blob).ordered_by_username.page(params[:user_page] || 1).per(40), chat_users_path(chat_id: @chat.pub_id, blocked_user_page: params[:blocked_user_page]), 40, :user_page)
+    @blocked_users, @blocked_pages = pagination_data(@chat.blocked_users(true).includes(:avatar_blob).ordered_by_username.page(params[:blocked_user_page] || 1).per(40), chat_users_path(chat_id: @chat.pub_id, user_page: params[:user_page]), 40, :blocked_user_page)
   end
 
   private
+
+  def set_up_and_authorize
+    @chat = Chat.find_by(pub_id: params[:pub_id])
+    if @chat
+      chat_room = ChatRoom.find_by(chat: @chat, user: current_user)
+      @user_is_member = !chat_room.nil?
+      return redirect_back_or_to chats_path, alert: "You are unauthorized to view this chat" if @chat.private && chat_room.nil?
+      redirect_back_or_to chats_path, alert: "You have been blocked from this chat" if user_signed_in? && chat_room && chat_room.blocked
+    end
+  end
 
   def chat_params
     params.require(:chat).permit(:name, :private)

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_10_094603) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_16_114409) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -45,6 +45,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_10_094603) do
   create_table "chat_rooms", force: :cascade do |t|
     t.bigint "user_id"
     t.bigint "chat_id"
+    t.boolean "blocked", default: false, null: false
     t.index ["chat_id"], name: "index_chat_rooms_on_chat_id"
     t.index ["user_id"], name: "index_chat_rooms_on_user_id"
   end

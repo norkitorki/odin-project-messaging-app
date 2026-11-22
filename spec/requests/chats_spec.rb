@@ -90,6 +90,20 @@ RSpec.describe "Chats", type: :request do
         expect(response).to redirect_to(chat_path(pub_id: chats(:public).pub_id, m: message.pub_id, p: parent_id, page: 3))
       end
     end
+
+    context "when user is blocked from the chat" do
+      before do
+        sign_in(users(:four))
+      end
+
+      it "should redirect back" do
+        path = user_path(pub_id: users(:four).pub_id)
+
+        get chat_path(pub_id: chats(:three).pub_id), headers: { referer: path }
+        expect(flash[:alert]).to eql("You have been blocked from this chat")
+        expect(response).to redirect_to(path)
+      end
+    end
   end
 
   describe "POST /chats/create" do
@@ -224,12 +238,18 @@ RSpec.describe "Chats", type: :request do
   end
 
   describe "GET /chats/:chat_id/users" do
-    it "should define users and chat_data" do
+    it "should define users" do
       chat = chats(:three)
-      get users_path(chat_id: chat.pub_id)
+      get chat_users_path(chat_id: chat.pub_id)
 
       expect(assigns(:users)).to match_array([ users(:three), users(:one), users(:two) ])
-      expect(assigns(:chat_data)).to eql({ name: chat.name, path: chat_path(pub_id: chat.pub_id) })
+    end
+
+    it "should define blocked_users" do
+      chat = chats(:three)
+      get chat_users_path(chat_id: chat.pub_id)
+
+      expect(assigns(:blocked_users)).to match_array([ users(:four) ])
     end
   end
 end

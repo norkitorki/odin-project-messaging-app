@@ -19,8 +19,17 @@
   fill: #ac0a0a;
 }
 
-.deleteUserButton {
+.deleteUserButton,
+.blockUserButton {
   composes: buttonDanger from "./Layout.module.css";
+}
+
+.userBlockForm {
+  padding-top: 0.5rem;
+}
+
+.userBlockForm button[type="submit"] {
+  font-size: 0.8rem;
 }
 
 .avatarForm,

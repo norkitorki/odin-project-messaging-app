@@ -8,8 +8,14 @@ class Chat < ApplicationRecord
   validates :name, presence: true, uniqueness: true, length: { maximum: 30 }
 
   has_many :chat_rooms, dependent: :destroy_async
-  has_many :users, through: :chat_rooms, before_add: :skip_existing_user, before_remove: :prevent_admin_removal
-  has_many :messages, dependent: :destroy_async
+  has_many :users,
+    through: :chat_rooms,
+    before_add: :skip_existing_user,
+    before_remove: :prevent_admin_removal
+
+  has_many :messages,
+    before_add: :skip_blocked_user,
+    dependent: :destroy_async
 
   belongs_to :admin, class_name: "User"
 
@@ -44,10 +50,18 @@ class Chat < ApplicationRecord
     as_json.merge({ images: message_images })
   end
 
+  def blocked_users(blocked = false)
+    users.where(chat_rooms: { blocked: blocked })
+  end
+
   private
 
   def skip_existing_user(user)
     throw(:abort) if users.include?(user)
+  end
+
+  def skip_blocked_user(message)
+    throw(:abort) if blocked_users(true).find_by(chat_rooms: { user: message.user })
   end
 
   def prevent_admin_removal(user)

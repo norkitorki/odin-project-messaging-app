@@ -13,7 +13,6 @@ import {
   JoinChatForm,
   LeaveChatForm,
 } from "@components/Forms";
-import { Edit } from "@components/Icons";
 
 export function Chat({ chat }) {
   const { currentUser, userIsMember, messages, forms } = useContent();
@@ -33,7 +32,7 @@ export function Chat({ chat }) {
     openImageViewer(imageViewerRef.current, images, Number(index));
   };
 
-  const userIsAdmin = currentUser.pub_id === chat.admin.pub_id;
+  const userIsAdmin = currentUser?.pub_id === chat.admin.pub_id;
 
   return (
     <>
@@ -46,6 +45,12 @@ export function Chat({ chat }) {
         <div className={styles.chatInfo}>
           <h2>
             {chat.name}
+            <p className={styles.badge}>
+              <span>Admin</span>{" "}
+              <a href={`/users/${chat.admin.pub_id}`} data-sg-visit>
+                {chat.admin.username}
+              </a>
+            </p>
             <p className={styles.badge}>
               <span>{chat.users_count}</span>{" "}
               <a href={`/chats/${chat.pub_id}/users`} data-sg-visit>
@@ -66,9 +71,12 @@ export function Chat({ chat }) {
                   Invite User
                 </button>
               )}
-              {!chat.private && !userIsMember && forms.joinChatForm && (
-                <JoinChatForm form={forms.joinChatForm} />
-              )}
+              {!chat.private &&
+                !userIsAdmin &&
+                !userIsMember &&
+                forms.joinChatForm && (
+                  <JoinChatForm form={forms.joinChatForm} />
+                )}
               {userIsMember &&
                 (userIsAdmin ? (
                   <>

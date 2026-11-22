@@ -23,13 +23,14 @@ Rails.application.routes.draw do
   get "/chats", to: "chats#index", as: :chats
   get "/chats/new", to: "chats#new", as: :new_chat
   get "/chats/:pub_id", to: "chats#show", as: :chat
-  get "/chats/:chat_id/users", to: "chats#users", as: :users
+  get "/chats/:chat_id/users", to: "chats#users", as: :chat_users
   get "/requests/:pub_id", to: "requests#show", as: :request
   get "/users/:pub_id", to: "users#show", as: :user
   get "/user/settings", to: "users#edit", as: :edit_user
   get "/sign_up", to: "users#new", as: :new_user
 
   post "/chat/join", to: "chat_members#create", as: :join_chat
+  post "/chat/block", to: "user_blocks#create", as: :block_user
   post "/chats/create", to: "chats#create", as: :create_chat
   post "/contacts/add", to: "contacts#create", as: :add_contact
   post "/messages/add", to: "messages#create", as: :add_message
@@ -41,6 +42,7 @@ Rails.application.routes.draw do
   patch "/requests/update", to: "requests#update", as: :update_request
 
   delete "/chat/leave", to: "chat_members#destroy", as: :leave_chat
+  delete "/chat/unblock", to: "user_blocks#destroy", as: :unblock_user
   delete "/chats/delete", to: "chats#destroy", as: :delete_chat
   delete "/contacts/remove", to: "contacts#destroy", as: :remove_contact
   delete "/messages/delete", to: "messages#destroy", as: :delete_message

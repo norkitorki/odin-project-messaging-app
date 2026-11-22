@@ -1,2 +1,30 @@
-json.users @users
-json.chat @chat_data
+json.blockedUsers @blocked_users
+json.chat @chat
+
+json.users do
+  json.data @users
+  json.pages @user_pages
+end
+
+json.blockedUsers do
+  json.data @blocked_users
+  json.pages @blocked_pages
+end
+
+json.forms do
+  json.addBlockForm do
+    form_props(url: block_user_path, method: :post) do |f|
+      f.hidden_field :chatId, name: :chat_id, value: @chat[:pub_id], id: nil
+      f.hidden_field :userId, name: :user_id, id: nil
+      f.submit "Block"
+    end
+  end
+
+  json.removeBlockForm do
+    form_props(url: unblock_user_path, method: :delete) do |f|
+      f.hidden_field :chatId, name: :chat_id, value: @chat[:pub_id], id: nil
+      f.hidden_field :userId, name: :user_id, id: nil
+      f.submit "Unblock"
+    end
+  end
+end
