@@ -40,7 +40,11 @@ export default function UsersIndex() {
         <div>
           <h2>
             Users({users.pages.totalCount}) of{" "}
-            <a href={chat.path} className={styles.chatLink} data-sg-visit>
+            <a
+              href={`/chats/${chat.pub_id}`}
+              className={styles.chatLink}
+              data-sg-visit
+            >
               {chat.name}
             </a>
           </h2>
