@@ -67,6 +67,14 @@ RSpec.describe User, type: :model do
       expect(users(:one).available_chats).to match_array([ chats(:public), chats(:public_two), chats(:three) ])
       expect(users(:two).available_chats).to match_array([ chats(:public), chats(:public_two), chats(:private), chats(:three) ])
     end
+
+    context "when user is blocked from chats" do
+      it "should not include them" do
+        user = users(:four)
+        chats(:public).chat_rooms.create!(user: user, blocked: true)
+        expect(user.available_chats).to match_array([ chats(:public_two) ])
+      end
+    end
   end
 
   describe("#remove_contact") do

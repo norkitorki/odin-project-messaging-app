@@ -56,7 +56,9 @@ class User < ApplicationRecord
   before_destroy :destroy_contacts
 
   def available_chats
-    Chat.joins(:users).where(private: false).or(Chat.where(users: self)).distinct
+    Chat.joins(:users)
+      .where(chat_rooms: { user: self, blocked: false })
+      .or(Chat.where("chats.private = false AND chats.id NOT IN (SELECT DISTINCT(chat_id) FROM chat_rooms WHERE user_id = ?)", id)).distinct
   end
 
   def remove_contact(user)
