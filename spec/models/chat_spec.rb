@@ -31,6 +31,12 @@ RSpec.describe Chat, type: :model do
     expect { chat.users.delete(admin) }.not_to change { chat.users.count }
   end
 
+  it "should append admin to users upon creation" do
+    user = users(:one)
+    chat = Chat.create!(name: "Chat 2026", admin: user)
+    expect(chat.users).to include(user)
+  end
+
   it "should delete associated requests upon deletion" do
     chat = chats(:private)
     expect(requests(:chat).reference_pub_id).to eql(chat.pub_id)

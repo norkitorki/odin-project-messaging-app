@@ -27,7 +27,7 @@ class ChatsController < ApplicationController
   end
 
   def create
-    @chat = Chat.new(chat_params.merge({ admin: current_user, users: [ current_user ] }))
+    @chat = Chat.new(chat_params.merge({ admin: current_user }))
 
     if @chat.save
       redirect_to chat_path(@chat.pub_id), notice: "Chat created"

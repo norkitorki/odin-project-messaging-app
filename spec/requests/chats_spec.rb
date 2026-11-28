@@ -140,7 +140,6 @@ RSpec.describe "Chats", type: :request do
         expect(post create_chat_path(chat: { name: nil, private: false })).to render_template("new")
         chat = assigns(:chat)
         expect(chat.admin).to eql(users(:one))
-        expect(chat.users).to match_array([ users(:one) ])
         expect(response).to have_http_status(:unprocessable_content)
       end
     end

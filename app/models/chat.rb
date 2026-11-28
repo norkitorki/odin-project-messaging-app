@@ -19,6 +19,7 @@ class Chat < ApplicationRecord
 
   belongs_to :admin, class_name: "User"
 
+  before_create :add_admin_to_users
   before_destroy :delete_associated_requests
 
   def self.available_to_user(user)
@@ -66,6 +67,10 @@ class Chat < ApplicationRecord
 
   def prevent_admin_removal(user)
     throw(:abort) if admin == user
+  end
+
+  def add_admin_to_users
+    users << admin
   end
 
   def delete_associated_requests
