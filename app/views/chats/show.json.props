@@ -39,6 +39,14 @@ if user_signed_in?
           f.submit "Delete Chat"
         end
       end
+
+      json.usernameBlockForm do
+        form_props(url: block_user_path, method: :post) do |f|
+          f.hidden_field :chatId, value: @chat.pub_id, name: :chat_id, id: nil
+          f.text_field :username, name: "user[username]", id: :block_username
+          f.submit "Block User"
+        end
+      end
     end
 
     if !@user_is_member

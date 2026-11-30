@@ -12,6 +12,7 @@ import {
   EditChatForm,
   JoinChatForm,
   LeaveChatForm,
+  UsernameBlockForm,
 } from "@components/Forms";
 
 export function Chat({ chat }) {
@@ -22,6 +23,7 @@ export function Chat({ chat }) {
   const openChatForm = () => setModalStatus("editChat");
   const openInviteForm = () => setModalStatus("inviteUser");
   const openMessageForm = () => setModalStatus("addMessage");
+  const openBlockUserForm = () => setModalStatus("blockUser");
   const messageCallback = () => setModalStatus(false);
   const openImageInViewer = (event) => {
     const index = event.target.dataset.imageIndex;
@@ -86,6 +88,12 @@ export function Chat({ chat }) {
                     >
                       Edit Chat
                     </button>
+                    <button
+                      onClick={openBlockUserForm}
+                      className={styles.blockUserButton}
+                    >
+                      Block User
+                    </button>
                     <DeleteChatForm form={forms.deleteChatForm} />
                   </>
                 ) : (
@@ -131,10 +139,12 @@ export function Chat({ chat }) {
       )}
       {modalStatus === "inviteUser" && (
         <Modal setterFunc={setModalStatus}>
-          <div className={styles.inviteForm}>
-            <h3>Invite a User to your chat</h3>
-            <ChatRequestForm form={forms.chatRequestForm} />
-          </div>
+          <ChatRequestForm form={forms.chatRequestForm} />
+        </Modal>
+      )}
+      {modalStatus === "blockUser" && (
+        <Modal setterFunc={setModalStatus}>
+          <UsernameBlockForm form={forms.usernameBlockForm} />
         </Modal>
       )}
       <ImageViewer ref={imageViewerRef} />

@@ -2,7 +2,6 @@
   max-width: max-content;
   font-size: 0.8rem;
   font-weight: bold;
-  margin-top: 0.5rem;
   padding: 0.5rem;
   border: 2px solid #770c0c;
   border-radius: 8px;
@@ -19,11 +18,6 @@
   fill: #ac0a0a;
 }
 
-.deleteUserButton,
-.blockUserButton {
-  composes: buttonDanger from "./Layout.module.css";
-}
-
 .userBlockForm {
   padding-top: 0.5rem;
 }
@@ -32,46 +26,40 @@
   font-size: 0.8rem;
 }
 
-.avatarForm,
+.modalForm,
 .newChatForm,
 .newUserForm,
-.signInForm,
-.chatRequestForm,
-.messageEditForm,
-.editChatForm,
-.editPasswordForm {
+.signInForm {
+  max-width: max-content;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  padding: 1rem 1rem 1rem 0;
+  padding: 1rem 0;
 }
 
-.chatRequestForm {
+.modalForm {
   align-items: center;
-  padding: 0;
 }
 
-.avatarForm label,
 .newChatForm label,
 .newUserForm label,
-.signInForm label,
-.chatRequestForm label,
-.messageEditForm label,
-.editChatForm label,
-.editPasswordForm label {
+.signInForm label {
   font-size: 1.1rem;
   font-weight: bold;
   display: block;
   padding-bottom: 0.25rem;
 }
 
-.avatarForm input,
+.modalForm label {
+  font-size: 1.1rem;
+  font-weight: bold;
+  display: block;
+  padding-bottom: 0.25rem;
+}
+
 .newChatForm input[type="text"],
 .newUserForm input,
-.signInForm input,
-.chatRequestForm input,
-.editChatForm input,
-.editPasswordForm input {
+.signInForm input {
   max-width: min(400px, 80%);
   color: #ffffff;
   background: transparent;
@@ -81,10 +69,20 @@
   padding: 0.5rem;
 }
 
-.newChatForm input[type="text"]:invalid,
-.newUserForm input:invalid,
-.signInForm input:invalid {
-  outline-color: #971111;
+.newChatForm .formErrors p,
+.newUserForm .formErrors p {
+  margin-top: 0.5rem;
+}
+
+.modalForm input[type="text"],
+.modalForm input[type="password"] {
+  max-width: min(400px, 80%);
+  color: #ffffff;
+  background: transparent;
+  outline: 1px solid inherit;
+  border-color: #ffffff28;
+  border-radius: 6px;
+  padding: 0.5rem;
 }
 
 .messageDeleteButton {
@@ -103,18 +101,6 @@
   transform: scale(1.2);
 }
 
-.messageForm {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  padding-bottom: 1rem;
-}
-
-.messageForm label {
-  max-width: max-content;
-  font-weight: bold;
-}
-
 .messageInput {
   width: min(1200px, 80%);
   max-width: 95%;
@@ -128,13 +114,8 @@
   scrollbar-width: thin;
 }
 
-.imageSelector,
-.addMessageButton {
+.imageSelector {
   max-width: max-content;
-}
-
-.messageEditForm button[type="submit"] {
-  display: block;
 }
 
 .buttonSubmit {

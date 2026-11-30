@@ -26,9 +26,9 @@ class UserBlocksController < ApplicationController
     @chat = Chat.find_by(pub_id: params[:chat_id])
     return redirect_back_or_to chat_users_path(@chat.pub_id), alert: "You are not authorized to block this user" unless @chat.admin == current_user
 
-    @user = User.find_by(pub_id: params[:user_id])
+    @user = params[:user][:username] ? User.find_by(username: params[:user][:username]) : User.find_by(pub_id: params[:user_id])
     return redirect_back_or_to chat_users_path(@chat.pub_id), alert: "You cannot block the chat admin" if @user == current_user
 
-    @chat_room = ChatRoom.find_by(chat: @chat, user: @user)
+    @chat_room = ChatRoom.find_or_create_by(chat: @chat, user: @user)
   end
 end

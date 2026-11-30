@@ -37,46 +37,29 @@ const confirmSubmission = (message) => {
   return (event) => !confirm(message) && event.preventDefault();
 };
 
-export const AddContactForm = ({ form }) => (
-  <Form {...form.form} extras={form.extras} data-sg-visit>
-    <input type="hidden" name="pub_id" value={user.pub_id} />
-    <SubmitButton {...form.inputs.submit} />
-  </Form>
-);
-
 export const AvatarForm = ({ form }) => (
   <>
     <FocusInvalidInput form={form} idPrefix={"avatar"} />
     <Form
       {...form.form}
       extras={form.extras}
-      className={styles.avatarForm}
+      className={styles.modalForm}
       data-sg-visit
     >
       <input {...form.inputs.formAction} />
-      <div>
-        <FileField
-          {...form.inputs.avatar}
-          className={styles.imageSelector}
-          label="Avatar (Max file size 1MB)"
-        />
-        <ErrorMessages errors={form.errors} property={"avatar"} />
-      </div>
-      <div>
-        <PasswordField {...form.inputs.password} label="Current Password" />
-        <ErrorMessages errors={form.errors} property={"password"} />
-      </div>
-      <div>
-        <PasswordField
-          {...form.inputs.passwordConfirmation}
-          label="Confirm Password"
-        />
-        <ErrorMessages
-          errors={form.errors}
-          property={"password_confirmation"}
-        />
-      </div>
-
+      <FileField
+        {...form.inputs.avatar}
+        className={styles.imageSelector}
+        label="Avatar (Max file size 1MB)"
+      />
+      <ErrorMessages errors={form.errors} property={"avatar"} />
+      <PasswordField {...form.inputs.password} label="Current Password" />
+      <ErrorMessages errors={form.errors} property={"password"} />
+      <PasswordField
+        {...form.inputs.passwordConfirmation}
+        label="Confirm Password"
+      />
+      <ErrorMessages errors={form.errors} property={"password_confirmation"} />
       <SubmitButton {...form.inputs.submit} className={styles.buttonSubmit} />
     </Form>
   </>
@@ -92,7 +75,7 @@ export const AddMessageForm = ({
   <Form
     {...form.form}
     extras={form.extras}
-    className={styles.messageForm}
+    className={styles.modalForm}
     onSubmit={onSubmit}
     data-sg-visit
   >
@@ -119,7 +102,7 @@ export const AddPrivateMessageForm = ({ form, onSubmit }) => (
   <Form
     {...form.form}
     extras={form.extras}
-    className={styles.messageForm}
+    className={styles.modalForm}
     onSubmit={onSubmit}
     data-sg-visit
   >
@@ -151,8 +134,29 @@ export const UserBlockForm = ({ form, userId, unblock = false }) => {
       <input {...form.inputs.userId} value={userId} />
       <SubmitButton
         {...form.inputs.submit}
-        className={unblock ? styles.buttonSubmit : styles.blockUserButton}
+        className={unblock ? styles.buttonSubmit : layoutStyles.buttonDanger}
       />
+    </Form>
+  );
+};
+
+export const UsernameBlockForm = ({ form }) => {
+  return (
+    <Form
+      {...form.form}
+      extras={form.extras}
+      className={styles.modalForm}
+      data-sg-visit
+    >
+      <input {...form.inputs.chatId} />
+      <TextField
+        {...form.inputs.username}
+        label="Block A User from your Chat"
+        placeholder="Username"
+        autoFocus
+        required
+      />
+      <SubmitButton {...form.inputs.submit} className={styles.buttonSubmit} />
     </Form>
   );
 };
@@ -161,7 +165,7 @@ export const ChatRequestForm = ({ form }) => (
   <Form
     {...form.form}
     extras={form.extras}
-    className={styles.chatRequestForm}
+    className={styles.modalForm}
     data-sg-visit
   >
     <input {...form.inputs.chatId} />
@@ -169,7 +173,7 @@ export const ChatRequestForm = ({ form }) => (
     <TextField
       {...form.inputs.receiver}
       placeholder="Username"
-      label="Username"
+      label="Invite A User to your chat"
       autoFocus
       required
     />
@@ -255,7 +259,7 @@ export const DeleteUserForm = ({ form }) => {
     <Form {...form.form} extras={form.extras} onSubmit={onSubmit}>
       <SubmitButton
         {...form.inputs.submit}
-        className={styles.deleteUserButton}
+        className={layoutStyles.buttonDanger}
       />
     </Form>
   );
@@ -266,26 +270,21 @@ export const EditChatForm = ({ form, onSubmit, chat }) => {
     <Form
       {...form.form}
       extras={form.extras}
-      className={styles.editChatForm}
+      className={styles.modalForm}
       onSubmit={onSubmit}
       data-sg-visit
     >
       <input {...form.inputs.chatId} />
-      <div>
-        <TextField
-          {...form.inputs.name}
-          label="Update chat name"
-          defaultValue={chat.name}
-          autoFocus
-        />
-        <ErrorMessages errors={form.errors} property={"name"} />
-      </div>
-      <div>
-        <label>
-          Private?
-          <Checkbox {...form.inputs.private} />
-        </label>
-      </div>
+      <TextField
+        {...form.inputs.name}
+        label="Name"
+        defaultValue={chat.name}
+        autoFocus
+      />
+      <label>
+        Private?
+        <Checkbox {...form.inputs.private} />
+      </label>
       <SubmitButton {...form.inputs.submit} className={styles.buttonSubmit} />
     </Form>
   );
@@ -304,7 +303,7 @@ export const EditMessageForm = ({
       {...form.form}
       extras={form.extras}
       onSubmit={cancelForm}
-      className={styles.messageEditForm}
+      className={styles.modalForm}
       data-sg-visit
     >
       <input {...form.inputs.messageId} value={message.pub_id} />
@@ -337,31 +336,22 @@ export const EditPasswordForm = ({ form }) => (
     <Form
       {...form.form}
       extras={form.extras}
-      className={styles.editPasswordForm}
+      className={styles.modalForm}
       data-sg-visit
     >
       <input {...form.inputs.formAction} />
-      <div>
-        <PasswordField {...form.inputs.password} label="New Password" />
-        <ErrorMessages errors={form.errors} property={"password"} />
-      </div>
-      <div>
-        <PasswordField
-          {...form.inputs.passwordConfirmation}
-          label="Confirm New Password"
-        />
-        <ErrorMessages
-          errors={form.errors}
-          property={"password_confirmation"}
-        />
-      </div>
-      <div>
-        <PasswordField
-          {...form.inputs.currentPassword}
-          label="Current Password"
-        />
-        <ErrorMessages errors={form.errors} property={"current_password"} />
-      </div>
+      <PasswordField {...form.inputs.password} label="New Password" />
+      <ErrorMessages errors={form.errors} property={"password"} />
+      <PasswordField
+        {...form.inputs.passwordConfirmation}
+        label="Confirm New Password"
+      />
+      <ErrorMessages errors={form.errors} property={"password_confirmation"} />
+      <PasswordField
+        {...form.inputs.currentPassword}
+        label="Current Password"
+      />
+      <ErrorMessages errors={form.errors} property={"current_password"} />
       <SubmitButton
         {...form.inputs.submit}
         className={layoutStyles.buttonInfo}

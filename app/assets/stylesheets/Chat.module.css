@@ -102,8 +102,8 @@
   outline-color: transparent;
 }
 
-.inviteForm h3 {
-  padding-bottom: 1rem;
+.blockUserButton {
+  composes: buttonDanger from "./Layout.module.css"; 
 }
 
 .addMessageButton {

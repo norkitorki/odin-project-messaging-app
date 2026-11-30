@@ -179,7 +179,7 @@ describe("Chat", () => {
 
       await user.click(screen.getByRole("button", { name: /edit chat/i }));
 
-      expect(screen.getByLabelText(/update chat name/i)).toBeInTheDocument;
+      expect(screen.getByLabelText(/name/i)).toBeInTheDocument;
       expect(
         screen.getByRole("textbox", { name: /name/i }),
       ).toBeInTheDocument();
@@ -214,8 +214,8 @@ describe("Chat", () => {
 
         await user.click(screen.getByRole("button", { name: /invite user/i }));
 
-        expect(screen.getByLabelText(/username/i)).toBeInTheDocument;
-        expect(screen.getByRole("textbox", { name: /username/i }));
+        expect(screen.getByLabelText(/invite a user to your chat/i)).toBeInTheDocument;
+        expect(screen.getByRole("textbox", { name: /invite a user to your chat/i }));
         expect(screen.getByRole("button", { name: /invite to chat/i }));
       });
     });
