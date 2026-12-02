@@ -68,7 +68,7 @@ group :test do
   gem "rails-controller-testing"
 end
 
-gem "json", "~> 3.1"
+gem "json", "~> 3.2"
 
 gem "superglue"
 gem "vite_rails"
