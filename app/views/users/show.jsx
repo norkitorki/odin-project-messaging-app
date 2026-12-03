@@ -110,7 +110,7 @@ export default function UsersShow() {
             {messages.data.map((message) => (
               <a
                 key={message.pub_id}
-                href={`/chats/${message.chat.pub_id}?message=${message.pub_id}`}
+                href={`/chats/${message.chat.pub_id}?message=${message.pub_id}${message.parent_id ? `&parent=${message.parent_id}` : ""}`}
                 className={styles.message}
                 data-sg-visit
               >
