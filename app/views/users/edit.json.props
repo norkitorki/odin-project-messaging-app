@@ -1,4 +1,4 @@
-json.user current_user
+json.user current_user.json_with_avatar
 json.updated params[:u]
 
 json.chats do

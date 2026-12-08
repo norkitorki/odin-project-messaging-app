@@ -10,7 +10,7 @@ RSpec.describe Message, type: :model do
       "parent_id" => message.parent_id,
       "pub_id" => message.pub_id,
       "value" => message.value,
-      user: message.user,
+      user: message.user.json_with_avatar,
       chat: { pub_id: message.chat.pub_id, name: message.chat.name },
       created: message.created_at_time_in_words_to_now,
       updated: message.updated_at_time_in_words_to_now

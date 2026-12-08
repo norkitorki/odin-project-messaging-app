@@ -6,7 +6,7 @@ RSpec.describe User, type: :model do
   it "should omit id, created_at from json output" do
     user = users(:one)
     json = user.as_json
-    expect(json).to include({
+    expect(json).to match({
       "username" => user.username,
       "pub_id" => user.pub_id,
       "updated_at" => user.updated_at.to_json.gsub("\"", "")
@@ -86,14 +86,7 @@ RSpec.describe User, type: :model do
     end
   end
 
-  describe("#created_chats") do
-    it "should return user created chats" do
-      expect(users(:one).created_chats).to match_array([ chats(:public), chats(:three) ])
-      expect(users(:two).created_chats).to match_array([ chats(:private), chats(:public_two) ])
-    end
-  end
-
-  context "when avatar is attached" do
+  describe("#json_with_avatar") do
     let(:avatar) { file_fixture("image-1.png") }
 
     before do
@@ -103,9 +96,16 @@ RSpec.describe User, type: :model do
 
     it "should include avatar in json output" do
       user = users(:one)
-      expect(user.as_json).to include(
-        avatar: { url: Rails.application.routes.url_helpers.rails_blob_path(user.avatar, disposition: "attachment", only_path: true), filename: user.avatar.filename.to_s }
+      expect(user.json_with_avatar).to include(
+        avatar: { url: Rails.application.routes.url_helpers.rails_blob_path(user.avatar, disposition: "attachment", only_path: true), filename: "image-1.png" }
       )
+    end
+  end
+
+  describe("#created_chats") do
+    it "should return user created chats" do
+      expect(users(:one).created_chats).to match_array([ chats(:public), chats(:three) ])
+      expect(users(:two).created_chats).to match_array([ chats(:private), chats(:public_two) ])
     end
   end
 end

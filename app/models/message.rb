@@ -36,7 +36,7 @@ class Message < ApplicationRecord
 
   def as_json
     super.except("id", "chat_id", "user_id", "created_at", "updated_at").merge({
-      user: user,
+      user: user.json_with_avatar,
       chat: { pub_id: chat.pub_id, name: chat.name },
       created: created_at_time_in_words_to_now,
       updated: updated_at_time_in_words_to_now

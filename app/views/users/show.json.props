@@ -1,4 +1,4 @@
-json.user @user
+json.user @user.json_with_avatar
 
 json.timestamps do
   json.created @user.created_at_time_in_words_to_now

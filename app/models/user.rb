@@ -8,6 +8,7 @@ class User < ApplicationRecord
   IMAGE_CONTENT_TYPES = %w[ image/png image/jpeg ].freeze
 
   scope :ordered_by_username, -> { order(:username) }
+  scope :with_avatar, -> { includes(:avatar_blob).map(&:json_with_avatar) }
 
   validates :username, presence: true, uniqueness: true, length: { maximum: 20 }
   validates :password, presence: true
@@ -69,8 +70,12 @@ class User < ApplicationRecord
   end
 
   def as_json
+    super.except("id", "created_at")
+  end
+
+  def json_with_avatar
     avatar_obj = { avatar: { url: Rails.application.routes.url_helpers.rails_blob_path(avatar, disposition: "attachment", only_path: true), filename: avatar.filename.to_s } } if avatar.attached?
-    super.merge(avatar_obj || {}).except("id", "created_at")
+    as_json.merge(avatar_obj || {})
   end
 
   private
