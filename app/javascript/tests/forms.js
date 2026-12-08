@@ -38,6 +38,7 @@ const addMessageForm = {
 };
 
 const chatRequestForm = {
+  users: [],
   inputs: {
     chatId: {
       defaultValue: "",

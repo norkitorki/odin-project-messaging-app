@@ -162,23 +162,31 @@ export const UsernameBlockForm = ({ form }) => {
 };
 
 export const ChatRequestForm = ({ form }) => (
-  <Form
-    {...form.form}
-    extras={form.extras}
-    className={styles.modalForm}
-    data-sg-visit
-  >
-    <input {...form.inputs.chatId} />
-    <input {...form.inputs.requestType} />
-    <TextField
-      {...form.inputs.receiver}
-      placeholder="Username"
-      label="Invite A User to your chat"
-      autoFocus
-      required
-    />
-    <SubmitButton {...form.inputs.submit} className={styles.buttonSubmit} />
-  </Form>
+  <>
+    <Form
+      {...form.form}
+      extras={form.extras}
+      className={styles.modalForm}
+      data-sg-visit
+    >
+      <input {...form.inputs.chatId} />
+      <input {...form.inputs.requestType} />
+      <TextField
+        {...form.inputs.receiver}
+        placeholder="Username"
+        label="Invite A User to your chat"
+        list="invite-users"
+        autoFocus
+        required
+      />
+      <SubmitButton {...form.inputs.submit} className={styles.buttonSubmit} />
+    </Form>
+    <datalist id="invite-users">
+      {form.users.map((user) => (
+        <option key={user.pub_id}>{user.username}</option>
+      ))}
+    </datalist>
+  </>
 );
 
 export const DeleteAvatarForm = ({ form }) => {

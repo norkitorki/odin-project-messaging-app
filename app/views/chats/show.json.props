@@ -19,6 +19,7 @@ if user_signed_in?
           f.text_field :receiver
           f.submit "Invite To Chat"
         end
+        json.users User.where.not(id: @chat.users)
       end
     end
 
