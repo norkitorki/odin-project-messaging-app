@@ -2,7 +2,7 @@ json.blockedUsers @blocked_users
 json.chat @chat
 
 json.users do
-  json.data @users
+  json.data @users.with_avatar
   json.pages @user_pages
 end
 
