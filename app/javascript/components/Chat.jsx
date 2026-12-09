@@ -46,22 +46,24 @@ export function Chat({ chat }) {
       <div className={styles.chatContainer}>
         <div className={styles.chatInfo}>
           <h2>
-            {chat.name}
-            <p className={styles.badge}>
-              <span>Admin</span>{" "}
-              <a href={`/users/${chat.admin.pub_id}`} data-sg-visit>
-                {chat.admin.username}
-              </a>
-            </p>
-            <p className={styles.badge}>
-              <span>{chat.users_count}</span>{" "}
-              <a href={`/chats/${chat.pub_id}/users`} data-sg-visit>
-                users
-              </a>
-            </p>
-            <p className={styles.badge}>
-              <span>{chat.messages_count}</span> messages
-            </p>
+            {chat.name}{" "}
+            <div className={styles.chatDetails}>
+              <p className={styles.badge}>
+                <span>Admin</span>{" "}
+                <a href={`/users/${chat.admin.pub_id}`} data-sg-visit>
+                  {chat.admin.username}
+                </a>
+              </p>
+              <p className={styles.badge}>
+                <span>{chat.users_count}</span>{" "}
+                <a href={`/chats/${chat.pub_id}/users`} data-sg-visit>
+                  users
+                </a>
+              </p>
+              <p className={styles.badge}>
+                <span>{chat.messages_count}</span> messages
+              </p>
+            </div>
           </h2>
           {currentUser && (
             <div className={styles.chatActions}>

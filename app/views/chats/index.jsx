@@ -23,16 +23,22 @@ export default function ChatsIndex() {
           <li key={chat.pub_id}>
             <h2>
               {chat.name}{" "}
-              <span className={styles.userCountBadge}>
-                {chat.users_count} Users
-              </span>{" "}
-              <span className={styles.messageCountBadge}>
-                {chat.messages_count} Messages
-              </span>{" "}
-              <span className={styles.activityBadge}>
-                <Activity /> {chat.updated}
-              </span>{" "}
-              {chat.private && <Lock />}
+              <div className={styles.chatDetails}>
+                <a
+                  href={`/chats/${chat.pub_id}/users`}
+                  className={styles.userCountBadge}
+                  data-sg-visit
+                >
+                  {chat.users_count} Users
+                </a>{" "}
+                <span className={styles.messageCountBadge}>
+                  {chat.messages_count} Messages
+                </span>{" "}
+                <span className={styles.activityBadge}>
+                  <Activity /> {chat.updated}
+                </span>{" "}
+                {chat.private && <Lock />}
+              </div>
             </h2>
             <a
               href={`/chats/${chat.pub_id}`}

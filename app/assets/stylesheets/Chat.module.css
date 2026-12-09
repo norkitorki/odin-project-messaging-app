@@ -23,7 +23,13 @@
   fill: #089ac7;
 }
 
+.chatDetails {
+  display: inline-block;
+  padding: 0.5rem 0.5rem 0.5rem 0;
+}
+
 .userCountBadge {
+  color: #ffffff;
   border: 1px solid #0dddd3;
   vertical-align: middle;
   font-size: 0.8rem;
@@ -57,7 +63,7 @@
 .badge {
   font-size: 1rem;
   display: inline-block;
-  padding: 0.5rem 0 0.5rem 0.5rem;
+  padding: 0.5rem 0.5rem 0.5rem 0;
 }
 
 .badge span {
@@ -103,7 +109,7 @@
 }
 
 .blockUserButton {
-  composes: buttonDanger from "./Layout.module.css"; 
+  composes: buttonDanger from "./Layout.module.css";
 }
 
 .addMessageButton {
