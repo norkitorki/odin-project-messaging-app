@@ -121,6 +121,9 @@ export function Chat({ chat }) {
             ))}
           </ol>
         )}
+        <div className={styles.pagination}>
+          <Pagination pages={messages.pages} />
+        </div>
       </div>
       {modalStatus === "editChat" && (
         <Modal setterFunc={setModalStatus}>

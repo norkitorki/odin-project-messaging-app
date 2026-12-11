@@ -51,6 +51,9 @@ export default function ChatsIndex() {
           </li>
         ))}
       </ul>
+      <div className={styles.pagination}>
+        <Pagination pages={chats.pages} />
+      </div>
     </Layout>
   );
 }
