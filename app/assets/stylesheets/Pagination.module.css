@@ -1,24 +1,29 @@
 .pagination {
   max-width: max-content;
-  font-size: 1.2rem;
+  background: #071e25;
+  font-size: 1.25rem;
   text-align: center;
+  padding: 0.5rem;
+  border: 1px solid #0a6366;
+  border-radius: 4px;
 }
 
 .pagination a {
-  color: #ffffff;
+  color: #0dc59d;
   text-decoration: none;
   display: inline-block;
-  padding-left: 0.3rem;
+  padding-left: 0.5rem;
   transition: color 0.25s ease;
 }
 
 .pagination .current,
 .pagination a:focus,
 .pagination a:hover {
-  color: #0ebfd6;
+  color: #ffffff;
 }
 
 .itemCounter {
-  font-size: 0.8rem;
+  font-size: 0.9rem;
+  color: #ffffff;
   padding-top: 0.5rem;
 }
