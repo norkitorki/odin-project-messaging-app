@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import styles from "@stylesheets/Message.module.css";
 import { useContent } from "@thoughtbot/superglue";
-import { Edit, Link, Reply } from "@components/Icons";
+import { Cog, Edit, Link, Reply } from "@components/Icons";
 import Modal from "@components/Modal";
 import {
   AddMessageForm,
@@ -49,6 +49,64 @@ export default function Message({ message, chat, replies, openImageInViewer }) {
   const userIsAuthor = message.user.pub_id === currentUser?.pub_id;
   const userIsAdmin = chat.admin_id === currentUser?.pub_id;
 
+  const MessageActions = () => {
+    const [openDropdown, setOpenDropdown] = useState(false);
+    const toggleDropdown = () => setOpenDropdown(!openDropdown);
+
+    return (
+      <div className={styles.messageActions}>
+        <button
+          className={`${styles.trigger} ${openDropdown ? styles.active : ""}`}
+          onClick={toggleDropdown}
+        >
+          <Cog title="click to show message actions" />
+        </button>
+        <div
+          className={`${styles.actions} ${openDropdown ? styles.actionsOpen : ""}`}
+          onClick={toggleDropdown}
+        >
+          {currentUser?.pub_id && (
+            <>
+              {(userIsAuthor || userIsAdmin) && (
+                <DeleteMessageForm
+                  form={forms.deleteMessageForm}
+                  messageId={message.pub_id}
+                />
+              )}
+              {userIsAuthor && (
+                <button
+                  title="edit message"
+                  className={styles.messageEditButton}
+                  onClick={editMessage}
+                >
+                  <Edit />
+                </button>
+              )}
+              {userIsMember && !isReply && (
+                <button
+                  title="reply to message"
+                  className={styles.messageReplyButton}
+                  onClick={replyToMessage}
+                >
+                  <Reply />
+                </button>
+              )}
+              <button
+                title="copy message link"
+                className={styles.messageLinkButton}
+                onClick={() =>
+                  copyMessageLink(message.pub_id, message.parent_id)
+                }
+              >
+                <Link />
+              </button>
+            </>
+          )}
+        </div>
+      </div>
+    );
+  };
+
   const MessageDetails = () => (
     <div
       className={`${styles.messageDetails} ${isReply ? styles.replyDetails : ""}`}
@@ -71,41 +129,7 @@ export default function Message({ message, chat, replies, openImageInViewer }) {
             ` (updated ${message.updated})`}
         </>
       </span>
-      {currentUser?.pub_id && (
-        <>
-          {(userIsAuthor || userIsAdmin) && (
-            <DeleteMessageForm
-              form={forms.deleteMessageForm}
-              messageId={message.pub_id}
-            />
-          )}
-          {userIsAuthor && (
-            <button
-              title="edit message"
-              className={`${styles.messageEditButton} ${editingMessage ? styles.active : ""}`}
-              onClick={editMessage}
-            >
-              <Edit />
-            </button>
-          )}
-          {userIsMember && !isReply && (
-            <button
-              title="reply to message"
-              className={`${styles.messageReplyButton} ${replying ? styles.active : ""}`}
-              onClick={replyToMessage}
-            >
-              <Reply />
-            </button>
-          )}
-        </>
-      )}
-      <button
-        title="copy message link"
-        className={styles.messageLinkButton}
-        onClick={() => copyMessageLink(message.pub_id, message.parent_id)}
-      >
-        <Link />
-      </button>
+      <MessageActions />
     </div>
   );
 

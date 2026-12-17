@@ -29,6 +29,7 @@ const content = {
 vi.mock(import("@thoughtbot/superglue"), () => ({ useContent: () => content }));
 
 vi.mock("@components/Icons", () => ({
+  Cog: vi.fn(() => <span>Cog Icon</span>),
   Edit: vi.fn(() => <span>Edit Icon</span>),
   Link: vi.fn(() => <span>Link Icon</span>),
   Reply: vi.fn(() => <span>Reply Icon</span>),
