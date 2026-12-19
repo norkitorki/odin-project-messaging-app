@@ -3,6 +3,7 @@ import styles from "@stylesheets/User.module.css";
 import { Layout } from "@components";
 import {
   AvatarForm,
+  ColorForm,
   DeleteAvatarForm,
   DeletePrivateMessageForm,
   DeleteUserForm,
@@ -34,15 +35,21 @@ export default function UsersEdit() {
   }, [updated]);
 
   const userAvatar = user.avatar;
+  const openColorForm = () => setModalStatus("color");
   const openAvatarForm = () => setModalStatus("avatar");
   const openPasswordForm = () => setModalStatus("password");
 
   return (
     <Layout>
       <div className={styles.userContainer}>
-        <h2>{user.username} Settings</h2>
+        <h2>
+          <span style={{ color: user.color }}>{user.username}</span> Settings
+        </h2>
         {userAvatar && <Avatar avatar={userAvatar} width={150} />}
         <div className={styles.userActions}>
+          <button className={styles.modalToggleInfo} onClick={openColorForm}>
+            Update Color
+          </button>
           <button className={styles.modalToggleInfo} onClick={openAvatarForm}>
             {userAvatar ? "Update" : "Upload"} Avatar
           </button>
@@ -144,6 +151,11 @@ export default function UsersEdit() {
       </div>
       {modalStatus && (
         <Modal setterFunc={setModalStatus}>
+          {modalStatus === "color" && (
+            <div className={styles.colorForm}>
+              <ColorForm form={forms.colorForm} user={user} />
+            </div>
+          )}
           {modalStatus === "avatar" && (
             <div className={styles.avatarForm}>
               {userAvatar && <Avatar avatar={userAvatar} width={150} />}

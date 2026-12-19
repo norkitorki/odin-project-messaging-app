@@ -115,6 +115,7 @@ export default function Message({ message, chat, replies, openImageInViewer }) {
       <a
         className={styles.authorBadge}
         href={`/users/${message.user.pub_id}`}
+        style={{ color: message.user.color }}
         data-sg-visit
       >
         {message.user.username}

@@ -11,10 +11,10 @@ class ApplicationController < ActionController::Base
 
   def configure_permitted_parameters
     devise_parameter_sanitizer.permit(:sign_up,
-      keys: [ :username, :avatar, :password, :password_confirmation ])
+      keys: [ :username, :avatar, :color, :password, :password_confirmation ])
     devise_parameter_sanitizer.permit(:sign_in,
       keys: [ :login, :password, :password_confirmation ])
     devise_parameter_sanitizer.permit(:account_update,
-      keys: [ :avatar, :current_password, :password_confirmation ])
+      keys: [ :avatar, :color, :current_password, :password_confirmation ])
   end
 end

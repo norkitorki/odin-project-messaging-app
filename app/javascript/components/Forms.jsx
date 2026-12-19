@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import layoutStyles from "@stylesheets/Layout.module.css";
 import styles from "@stylesheets/Forms.module.css";
 import {
@@ -11,6 +11,7 @@ import {
   TextField,
 } from "@javascript/components";
 import { Delete, Logout } from "@components/Icons";
+import { HexColorPicker } from "react-colorful";
 
 const ErrorMessages = ({ errors, property }) => {
   if (!errors || !errors[property]) return null;
@@ -188,6 +189,42 @@ export const ChatRequestForm = ({ form }) => (
     </datalist>
   </>
 );
+
+export const ColorForm = ({ form, user }) => {
+  const [color, setColor] = useState(user.color);
+
+  return (
+    <>
+      <FocusInvalidInput form={form} idPrefix={"color"} />
+      <Form
+        {...form.form}
+        extras={form.extras}
+        className={styles.modalForm}
+        data-sg-visit
+      >
+        <input {...form.inputs.formAction} />
+        <input {...form.inputs.color} defaultValue={color} />
+        <label>
+          <h3 className={styles.coloredUser} style={{ color }}>
+            Update Your Color
+          </h3>
+          <HexColorPicker color={color} onChange={setColor} />
+        </label>
+        <PasswordField {...form.inputs.password} label="Current Password" />
+        <ErrorMessages errors={form.errors} property={"password"} />
+        <PasswordField
+          {...form.inputs.passwordConfirmation}
+          label="Password Confirmation"
+        />
+        <ErrorMessages
+          errors={form.errors}
+          property={"password_confirmation"}
+        />
+        <SubmitButton {...form.inputs.submit} className={styles.buttonSubmit} />
+      </Form>
+    </>
+  );
+};
 
 export const DeleteAvatarForm = ({ form }) => {
   const onSubmit = confirmSubmission(
@@ -421,45 +458,67 @@ export const NewChatForm = ({ form }) => (
   </>
 );
 
-export const NewUserForm = ({ form }) => (
-  <>
-    <FocusInvalidInput form={form} idPrefix={"user"} />
-    <Form
-      {...form.form}
-      extras={form.extras}
-      className={styles.newUserForm}
-      data-sg-visit
-    >
-      <div>
-        <TextField {...form.inputs.username} label="Username" />
-        <ErrorMessages errors={form.errors} property={"username"} />
-      </div>
-      <div>
-        <FileField
-          {...form.inputs.avatar}
-          className={styles.imageSelector}
-          label="Avatar (Max file size 1MB)"
-        />
-        <ErrorMessages errors={form.errors} property={"avatar"} />
-      </div>
-      <div>
-        <PasswordField {...form.inputs.password} label="Password" />
-        <ErrorMessages errors={form.errors} property={"password"} />
-      </div>
-      <div>
-        <PasswordField
-          {...form.inputs.passwordConfirmation}
-          label="Password Confirmation"
-        />
-        <ErrorMessages
-          errors={form.errors}
-          property={"password_confirmation"}
-        />
-      </div>
-      <SubmitButton {...form.inputs.submit} className={styles.buttonSubmit} />
-    </Form>
-  </>
-);
+export const NewUserForm = ({ form }) => {
+  const [username, setUsername] = useState("");
+  const [color, setColor] = useState("#ffffff");
+  const updateUsername = (e) => setUsername(e.target.value);
+
+  return (
+    <>
+      <FocusInvalidInput form={form} idPrefix={"user"} />
+      <Form
+        {...form.form}
+        extras={form.extras}
+        className={styles.newUserForm}
+        data-sg-visit
+      >
+        <input {...form.inputs.color} defaultValue={color} />
+        <div>
+          <TextField
+            {...form.inputs.username}
+            label="Username"
+            onChange={updateUsername}
+          />
+          <ErrorMessages errors={form.errors} property={"username"} />
+        </div>
+        {username.length > 0 && (
+          <div>
+            <h3 className={styles.coloredUser} style={{ color }}>
+              {username}
+            </h3>
+            <label>
+              Color
+              <HexColorPicker color={color} onChange={setColor} />
+            </label>
+          </div>
+        )}
+        <div>
+          <FileField
+            {...form.inputs.avatar}
+            className={styles.imageSelector}
+            label="Avatar (Max file size 1MB)"
+          />
+          <ErrorMessages errors={form.errors} property={"avatar"} />
+        </div>
+        <div>
+          <PasswordField {...form.inputs.password} label="Password" />
+          <ErrorMessages errors={form.errors} property={"password"} />
+        </div>
+        <div>
+          <PasswordField
+            {...form.inputs.passwordConfirmation}
+            label="Password Confirmation"
+          />
+          <ErrorMessages
+            errors={form.errors}
+            property={"password_confirmation"}
+          />
+        </div>
+        <SubmitButton {...form.inputs.submit} className={styles.buttonSubmit} />
+      </Form>
+    </>
+  );
+};
 
 export const RemoveContactForm = ({ form, userId }) => {
   const onSubmit = confirmSubmission(

@@ -34,6 +34,17 @@ json.forms do
     json.errors @errors ? @errors[:avatar_form] : nil
   end
 
+  json.colorForm do
+    form_props(model: current_user, url: update_user_path, method: :put) do |f|
+      f.hidden_field :form_action, value: :color_form, name: :form_action, id: nil
+      f.hidden_field :color, id: nil
+      f.password_field :password, autocomplete: :password, id: :color_password
+      f.password_field :password_confirmation, autocomplete: :password_confirmation, id: :color_password_confirmation
+      f.submit "Update Color"
+    end
+    json.errors @errors ? @errors[:color_form] : nil
+  end
+
   json.deleteAvatarForm do 
     form_props(url: delete_avatar_path, method: :delete) do |f|
       f.submit "Delete Avatar"

@@ -7,6 +7,7 @@ RSpec.describe User, type: :model do
     user = users(:one)
     json = user.as_json
     expect(json).to match({
+      "color" => user.color,
       "username" => user.username,
       "pub_id" => user.pub_id,
       "updated_at" => user.updated_at.to_json.gsub("\"", "")
@@ -19,6 +20,32 @@ RSpec.describe User, type: :model do
       password: "pass",
       password_confirmation: "pass"
     )}.to raise_error(ActiveRecord::RecordInvalid, "Validation failed: Username has already been taken")
+  end
+
+  it "should not validate when username is longer than 20 characters" do
+    expect { User.create!(
+      username: "absurdlylongusernamethisis",
+      password: "pass",
+      password_confirmation: "pass"
+    )}.to raise_error(ActiveRecord::RecordInvalid, "Validation failed: Username is too long (maximum is 20 characters)")
+  end
+
+  it "should not validate when color is not 7 characters long" do
+    expect { User.create!(
+      username: "testuser",
+      color: "#fffffff",
+      password: "pass",
+      password_confirmation: "pass"
+    )}.to raise_error(ActiveRecord::RecordInvalid, "Validation failed: Color is the wrong length (should be 7 characters), Color must be 6 digit hex color code")
+  end
+
+  it "should not validate when color is not a hex color" do
+    expect { User.create!(
+      username: "testuser",
+      color: "!redred",
+      password: "pass",
+      password_confirmation: "pass"
+    )}.to raise_error(ActiveRecord::RecordInvalid, "Validation failed: Color must be 6 digit hex color code")
   end
 
   it "should not validate when password and password_confirmation are not present" do

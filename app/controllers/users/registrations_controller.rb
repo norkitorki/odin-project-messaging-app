@@ -19,7 +19,7 @@ class Users::RegistrationsController < Devise::RegistrationsController
   def update
     self.resource = resource_class.to_adapter.get!(send(:"current_#{resource_name}").to_key)
 
-    resource_updated = send("update_#{params[:user][:avatar] ? 'avatar' : 'resource'}", resource, account_update_params)
+    resource_updated = update_resource(resource, account_update_params)
     if resource_updated
       bypass_sign_in resource, scope: resource_name if sign_in_after_change_password?
       redirect_to edit_user_path(u: true), notice: "User has been successfully updated"
@@ -43,9 +43,15 @@ class Users::RegistrationsController < Devise::RegistrationsController
     redirect_to root_path, alert: "User successfully deleted", status: :see_other
   end
 
-  private
+  protected
 
-  def update_avatar(resource, params)
-    resource.update(params)
+  def user_params
+    params.require(:user).permit(:avatar, :color, :password, :password_confirmation)
+  end
+
+  def update_resource(resource, params)
+    super if [ :avatar, :color ].none? { |param| params.key?(param) }
+
+    resource.update(user_params)
   end
 end

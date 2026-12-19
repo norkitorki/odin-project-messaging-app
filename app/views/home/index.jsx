@@ -10,7 +10,13 @@ export default function HomeIndex() {
   return (
     <Layout>
       {currentUser ? (
-        <h2>Welcome back {currentUser.username}!</h2>
+        <h2>
+          Welcome back{" "}
+          <span style={{ color: currentUser.color }}>
+            {currentUser.username}
+          </span>
+          !
+        </h2>
       ) : (
         <>
           <h2>Sign In</h2>

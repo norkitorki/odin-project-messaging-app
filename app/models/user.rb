@@ -11,6 +11,8 @@ class User < ApplicationRecord
   scope :with_avatar, -> { includes(:avatar_blob).map(&:json_with_avatar) }
 
   validates :username, presence: true, uniqueness: true, length: { maximum: 20 }
+  validates :avatar, content_type: IMAGE_CONTENT_TYPES, size: { less_than: 1.megabytes }
+  validates :color, length: { is: 7 }, format: { with: /\A#[a-zA-Z0-9]{6}\z/, message: "must be 6 digit hex color code" }
   validates :password, presence: true
   validates :password_confirmation, presence: true
   validate :passwords_match
@@ -51,8 +53,6 @@ class User < ApplicationRecord
     foreign_key: :user_id,
     association_foreign_key: :contact_id,
     after_add: :create_opposite_contact
-
-  validates :avatar, content_type: IMAGE_CONTENT_TYPES, size: { less_than: 1.megabytes }
 
   before_destroy :destroy_contacts
 

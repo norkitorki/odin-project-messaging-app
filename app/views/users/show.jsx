@@ -27,7 +27,7 @@ export default function UsersShow() {
   return (
     <Layout>
       <div className={styles.userContainer}>
-        <h2>{user.username}</h2>
+        <h2 style={{ color: user.color }}>{user.username}</h2>
         {user.avatar && <Avatar avatar={user.avatar} width={150} />}
         {currentUser && (
           <div className={styles.userActions}>

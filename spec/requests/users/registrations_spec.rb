@@ -5,7 +5,7 @@ RSpec.describe "Users::Registrations", type: :request do
 
   describe "POST /user/signup" do
     it "should create a new user" do
-      expect { post new_user_registration_path(user: { username: 'testuser11', password: '***', password_confirmation: '***' }) }.to change { User.count }.by(1)
+      expect { post new_user_registration_path(user: { username: 'testuser11', color: "#000000", password: '***', password_confirmation: '***' }) }.to change { User.count }.by(1)
       expect(flash[:notice]).to eql("Signed up successfully")
       expect(response).to have_http_status(:see_other)
       expect(response).to redirect_to(root_path)
@@ -32,8 +32,8 @@ RSpec.describe "Users::Registrations", type: :request do
     it "should update a user" do
       user = User.find_by(username: "testuser101")
 
-      expect { put update_user_path(user: { username: "testuser443", password: "pass", current_password: "pass", password_confirmation: "pass" }) }
-        .to change { User.find(user.id).username }.to("testuser443")
+      expect { put update_user_path(user: { color: "#000000", password: "pass", password_confirmation: "pass" }) }
+        .to change { User.find(user.id).color }.to("#000000")
       expect(flash[:notice]).to eql("User has been successfully updated")
       expect(response).to redirect_to(edit_user_path(u: true))
     end
@@ -93,8 +93,7 @@ RSpec.describe "Users::Registrations", type: :request do
 
         expect(assigns(:errors)).to eql({ user_form: {
           password: [ "Password can't be blank" ],
-          password_confirmation: [ "Password confirmation can't be blank" ],
-          current_password: [ "Current password can't be blank" ]
+          password_confirmation: [ "Password confirmation can't be blank" ]
         } })
       end
     end
