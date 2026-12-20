@@ -3,7 +3,7 @@ class Message < ApplicationRecord
   include CoolId::Model
   cool_id prefix: "m", length: 8, id_field: :pub_id
 
-  IMAGE_CONTENT_TYPES = %w[ image/png image/jpeg ].freeze
+  IMAGE_CONTENT_TYPES = %w[ image/png image/jpeg image/gif ].freeze
 
   scope :ordered_by_creation, -> { order(:created_at) }
   scope :top, -> { where(parent_id: nil) }
