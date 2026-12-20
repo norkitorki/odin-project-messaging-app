@@ -91,17 +91,15 @@ export default function Message({ message, chat, replies, openImageInViewer }) {
                   <Reply />
                 </button>
               )}
-              <button
-                title="copy message link"
-                className={styles.messageLinkButton}
-                onClick={() =>
-                  copyMessageLink(message.pub_id, message.parent_id)
-                }
-              >
-                <Link />
-              </button>
             </>
           )}
+          <button
+            title="copy message link"
+            className={styles.messageLinkButton}
+            onClick={() => copyMessageLink(message.pub_id, message.parent_id)}
+          >
+            <Link />
+          </button>
         </div>
       </div>
     );
