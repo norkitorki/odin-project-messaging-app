@@ -111,6 +111,7 @@
 .message,
 .chat {
   font-size: 1.2rem;
+  font-family: Georgia, sans-serif;
   font-weight: bold;
   color: #0fb8af;
   text-decoration: none;

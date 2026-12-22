@@ -1,16 +1,17 @@
 body {
   background: #1b1818;
+  font-family: Georgia, sans-serif;
   color: #ffffff;
 }
 
 h2 {
-  font-size: 1.75rem !important;
-  font-weight: bold !important;
+  font-size: 1.75rem;
+  font-weight: bold;
 }
 
 h3 {
-  font-size: 1.35rem !important;
-  font-weight: bold !important;
+  font-size: 1.35rem;
+  font-weight: bold;
 }
 
 .flash {

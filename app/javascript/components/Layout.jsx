@@ -1,6 +1,7 @@
 import React from "react";
 import Sidebar from "@components/Sidebar";
 import Flash from "@components/Flash";
+import "@stylesheets/meyer-reset.css";
 import styles from "@stylesheets/Layout.module.css";
 import { useContent } from "@thoughtbot/superglue";
 
